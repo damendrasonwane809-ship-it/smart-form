@@ -1,0 +1,160 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #dfe6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            
+            position: relative;
+            width: 850px;
+            height: 500px;
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #005f6b 0%, #003d4d 100%);
+            z-index: 10;
+            transition: all 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+            clip-path: polygon(0 0, 55% 0, 38% 100%, 0% 100%);
+            display: flex;
+            align-items: center;
+            padding-left: 60px;
+            color: white;
+            pointer-events: none; 
+        }
+
+        .container.active .overlay-container {
+           
+            clip-path: polygon(45% 0, 100% 0, 100% 100%, 62% 100%);
+            padding-left: 0;
+            padding-right: 60px;
+            justify-content: flex-end;
+        }
+
+        .brand-box {
+            text-align: center;
+            transition: 0.7s;
+        }
+
+        .brand-box i { font-size: 3rem; margin-bottom: 10px; }
+        .brand-box h2 { font-size: 2rem; letter-spacing: 2px; }
+
+       
+        .form-box {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px;
+            transition: all 0.7s ease-in-out;
+            z-index: 5;
+            
+        }
+
+      
+        .login-form {
+            right: 0;
+            opacity: 1;
+        }
+
+        
+        .register-form {
+            left: 0;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        
+        .container.active .login-form {
+            opacity: 0;
+            transform: translateX(50px);
+            z-index: 1;
+        }
+
+        .container.active .register-form {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 15;
+        }
+
+        
+        h1 { color: #2d3436; margin-bottom: 25px; font-size: 2rem; }
+        
+        .input-field {
+            width: 100%;
+            padding: 14px 20px;
+            background: #f1f2f6;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .input-field:focus { background: #e2e4e9; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #0a707df4;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { background: #005560; transform: translateY(-2px); }
+
+        .switch-btn {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #657b84;
+            text-align: center;
+        }
+
+        .switch-btn span {
+            color: #015b67;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+       
+        @media (max-width: 768px) {
+            .container { width: 95%; height: auto; min-height: 550px; }
+            .overlay-container { display: none; }
+            .form-box { width: 100%; position: relative; }
+            .register-form { display: none; }
+            .container.active .register-form { display: flex; }
+            .container.active .login-form { display: none; }
+        }
+    

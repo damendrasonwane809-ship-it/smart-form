@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Coding - Dynamic Diagonal Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="container" id="formContainer">
+        <div class="overlay-container">
+            <div class="brand-box">
+                <i class="fa-solid fa-square-rss"></i>
+                <h2>IRON CODING</h2>
+            </div>
+        </div>
+
+        <div class="form-box login-form">
+            <h1>Login</h1>
+            <input type="text" class="input-field" placeholder="Username / Email">
+            <input type="password" class="input-field" placeholder="Password">
+            <button class="submit-btn">SIGN IN</button>
+            <p class="switch-btn">Don't have an account? <span onclick="toggleMode()">Sign up</span></p>
+        </div>
+
+        <div class="form-box register-form">
+            <h1>Register</h1>
+            <input type="text" class="input-field" placeholder="Full Name">
+            <input type="email" class="input-field" placeholder="Email Address">
+            <input type="password" class="input-field" placeholder="Password">
+            <button class="submit-btn">SIGN UP</button>
+            <p class="switch-btn">Already a member? <span onclick="toggleMode()">Sign in</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
